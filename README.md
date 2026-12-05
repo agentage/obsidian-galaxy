@@ -79,7 +79,7 @@ Cursor, and any MCP client can read and write, mirrored locally as files you own
 
 > **One memory. Every AI. Owned by you.**
 
-- Connect any AI over the Model Context Protocol at **[memory.agentage.io](https://memory.agentage.io)**
+- Connect any AI over the Model Context Protocol: **[how to connect](https://platform.agentage.io/memory/connect)**
   (`https://memory.agentage.io/mcp` - Streamable HTTP + OAuth 2.1).
 - The companion **[Agentage Sync](https://github.com/agentage/obsidian-sync)** plugin keeps
   your vault in sync with your private memory - this plugin gives you a 3D view of it.
