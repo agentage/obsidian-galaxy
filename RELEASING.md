@@ -6,11 +6,11 @@ release must attach `main.js`, `manifest.json`, and `styles.css`. `.npmrc` sets
 
 ## Automated release train (default)
 
-Friday train v3 (canon: vault `playbooks/friday-release-train.md`). No cron in this repo,
+Friday train v3 (canon: vault `playbooks/friday-release-train.md`). A daily cron in this repo,
 no direct push to `master`.
 
 ```
-agentage/automation (Fri) or manual dispatch
+daily cron or manual dispatch
    └─► prepare-release.yml ─► PR "chore(release): X.Y.Z" off release/X.Y.Z, auto-merge armed
                                   │  CI gate green -> squash merge
                                   ▼
@@ -19,7 +19,7 @@ agentage/automation (Fri) or manual dispatch
    release.yml ─► verify + GitHub Release with main.js, manifest.json, styles.css
 ```
 
-1. **`prepare-release.yml`** (`workflow_dispatch`, input `bump` = auto/patch/minor/major).
+1. **`prepare-release.yml`** (daily cron, or `workflow_dispatch` with input `bump` = auto/patch/minor/major).
    Skips if a `release/*` PR is already open, or (`auto`) if nothing releasable landed
    since the last bare tag. `auto`: any `feat:` -> minor, other code or `chore(deps*)` ->
    patch. `npm version --no-git-tag-version` runs the `version` script, so

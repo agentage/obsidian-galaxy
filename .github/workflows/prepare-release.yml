@@ -3,9 +3,11 @@ name: Prepare Release
 # Opens the chore(release) PR and arms auto-merge. The PR gate verifies it like
 # any PR, auto-merge lands it, release.yml publishes on the merge. The PR is
 # authored with PAT_TOKEN so pull_request workflows fire (GITHUB_TOKEN PRs fire
-# nothing). Dispatched by agentage/automation on Fridays or by hand any day.
-# No cron, no direct push, no secrets beyond the PAT. Red run = the alarm.
+# nothing). A daily cron starts it; a manual dispatch still works.
+# No direct push, no secrets beyond the PAT. Red run = the alarm.
 on:
+  schedule:
+    - cron: '27 20 * * *'
   workflow_dispatch:
     inputs:
       bump:
@@ -68,7 +70,7 @@ jobs:
         if: steps.guard.outputs.skip != 'true' && steps.pending.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          BUMP="${{ inputs.bump }}"
+          BUMP="${{ inputs.bump || 'auto' }}" # a scheduled run has no inputs
           LAST_TAG=$(git tag --list "$TAG_GLOB" --sort=-v:refname | head -1)
           RANGE=""; [ -n "$LAST_TAG" ] && RANGE="${LAST_TAG}..HEAD"
           # workflow-only commits (.github/**) never warrant a release
